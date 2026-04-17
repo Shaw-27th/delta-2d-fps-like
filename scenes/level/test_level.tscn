@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://c3p4pgs2t126k"]
+[gd_scene load_steps=7 format=3 uid="uid://c3p4pgs2t126k"]
 
 [ext_resource type="Script" path="res://scripts/level/TestLevel.cs" id="1_level_script"]
+[ext_resource type="PackedScene" path="res://scenes/enemy/enemy_basic.tscn" id="2_enemy_scene"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
 size = Vector2(1600, 40)
@@ -27,6 +28,15 @@ polygon = PackedVector2Array(80, 80, 1520, 80, 1520, 920, 80, 920)
 
 [node name="PlayerSpawn" type="Marker2D" parent="."]
 position = Vector2(320, 500)
+
+[node name="EnemySpawnA" type="Marker2D" parent="."]
+position = Vector2(1220, 260)
+
+[node name="EnemySpawnB" type="Marker2D" parent="."]
+position = Vector2(1280, 760)
+
+[node name="EnemySpawnC" type="Marker2D" parent="."]
+position = Vector2(760, 160)
 
 [node name="Bounds" type="Node2D" parent="."]
 
@@ -83,3 +93,14 @@ shape = SubResource("RectangleShape2D_obstacle_large")
 [node name="Visual" type="Polygon2D" parent="ObstacleC"]
 color = Color(0.33, 0.38, 0.42, 1)
 polygon = PackedVector2Array(-130, -60, 130, -60, 130, 60, -130, 60)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="EnemyA" parent="Enemies" instance=ExtResource("2_enemy_scene")]
+position = Vector2(1220, 260)
+
+[node name="EnemyB" parent="Enemies" instance=ExtResource("2_enemy_scene")]
+position = Vector2(1280, 760)
+
+[node name="EnemyC" parent="Enemies" instance=ExtResource("2_enemy_scene")]
+position = Vector2(760, 160)

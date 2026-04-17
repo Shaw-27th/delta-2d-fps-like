@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://dor7lc20h5a0m"]
+
+[ext_resource type="Script" path="res://scripts/projectiles/Bullet.cs" id="1_bullet_script"]
+[ext_resource type="PackedScene" path="res://scenes/effects/hit_spark.tscn" id="2_hit_spark_scene"]
+
+[node name="Bullet" type="Node2D"]
+script = ExtResource("1_bullet_script")
+_hitSparkScene = ExtResource("2_hit_spark_scene")
