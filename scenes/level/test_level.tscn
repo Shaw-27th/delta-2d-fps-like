@@ -1,0 +1,85 @@
+[gd_scene load_steps=6 format=3 uid="uid://c3p4pgs2t126k"]
+
+[ext_resource type="Script" path="res://scripts/level/TestLevel.cs" id="1_level_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_top"]
+size = Vector2(1600, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall_side"]
+size = Vector2(40, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obstacle_large"]
+size = Vector2(260, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obstacle_tall"]
+size = Vector2(120, 260)
+
+[node name="TestLevel" type="Node2D"]
+script = ExtResource("1_level_script")
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.13, 0.16, 0.18, 1)
+polygon = PackedVector2Array(0, 0, 1600, 0, 1600, 1000, 0, 1000)
+
+[node name="FloorAccent" type="Polygon2D" parent="."]
+color = Color(0.16, 0.2, 0.23, 1)
+polygon = PackedVector2Array(80, 80, 1520, 80, 1520, 920, 80, 920)
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(320, 500)
+
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="TopWall" type="StaticBody2D" parent="Bounds"]
+position = Vector2(800, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/TopWall"]
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="BottomWall" type="StaticBody2D" parent="Bounds"]
+position = Vector2(800, 980)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/BottomWall"]
+shape = SubResource("RectangleShape2D_wall_top")
+
+[node name="LeftWall" type="StaticBody2D" parent="Bounds"]
+position = Vector2(20, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/LeftWall"]
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="RightWall" type="StaticBody2D" parent="Bounds"]
+position = Vector2(1580, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/RightWall"]
+shape = SubResource("RectangleShape2D_wall_side")
+
+[node name="ObstacleA" type="StaticBody2D" parent="."]
+position = Vector2(720, 340)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObstacleA"]
+shape = SubResource("RectangleShape2D_obstacle_large")
+
+[node name="Visual" type="Polygon2D" parent="ObstacleA"]
+color = Color(0.33, 0.38, 0.42, 1)
+polygon = PackedVector2Array(-130, -60, 130, -60, 130, 60, -130, 60)
+
+[node name="ObstacleB" type="StaticBody2D" parent="."]
+position = Vector2(1090, 680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObstacleB"]
+shape = SubResource("RectangleShape2D_obstacle_tall")
+
+[node name="Visual" type="Polygon2D" parent="ObstacleB"]
+color = Color(0.33, 0.38, 0.42, 1)
+polygon = PackedVector2Array(-60, -130, 60, -130, 60, 130, -60, 130)
+
+[node name="ObstacleC" type="StaticBody2D" parent="."]
+position = Vector2(450, 700)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObstacleC"]
+shape = SubResource("RectangleShape2D_obstacle_large")
+
+[node name="Visual" type="Polygon2D" parent="ObstacleC"]
+color = Color(0.33, 0.38, 0.42, 1)
+polygon = PackedVector2Array(-130, -60, 130, -60, 130, 60, -130, 60)

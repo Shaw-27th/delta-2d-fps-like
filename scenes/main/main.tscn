@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://b8gghj4qye1wh"]
+
+[ext_resource type="PackedScene" path="res://scenes/level/test_level.tscn" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/main/Main.cs" id="3_main_script"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("3_main_script")
+
+[node name="Level" parent="." instance=ExtResource("1_level")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
