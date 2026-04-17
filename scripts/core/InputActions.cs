@@ -10,6 +10,7 @@ public static class InputActions
     public const string MoveDown = "move_down";
     public const string Shoot = "shoot";
     public const string Restart = "restart";
+    public const string ToggleMap = "toggle_map";
 
     public static void EnsureConfigured()
     {
@@ -19,6 +20,7 @@ public static class InputActions
         EnsureKeyAction(MoveDown, Key.S);
         EnsureMouseButtonAction(Shoot, MouseButton.Left);
         EnsureKeyAction(Restart, Key.R);
+        EnsureKeyAction(ToggleMap, Key.M);
     }
 
     private static void EnsureKeyAction(string actionName, Key key)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://b8gghj4qye1wh"]
 
-[ext_resource type="PackedScene" path="res://scenes/level/test_level.tscn" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/level/tourist_center_slice.tscn" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://scripts/main/Main.cs" id="3_main_script"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]

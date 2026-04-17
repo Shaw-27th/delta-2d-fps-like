@@ -4,7 +4,7 @@ namespace Delta2DFpsLike;
 
 public partial class Main : Node2D
 {
-    private TestLevel? _level;
+    private LevelRoot? _level;
     private PlayerController? _player;
     private HudController? _hud;
 
@@ -12,7 +12,7 @@ public partial class Main : Node2D
     {
         InputActions.EnsureConfigured();
 
-        _level = GetNodeOrNull<TestLevel>("Level");
+        _level = GetNodeOrNull<LevelRoot>("Level");
         _player = GetNodeOrNull<PlayerController>("Player");
         _hud = GetNodeOrNull<HudController>("Hud");
 
